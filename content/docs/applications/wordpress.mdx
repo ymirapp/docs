@@ -30,6 +30,8 @@ The build changes its copy of your `wp-config.php` file, or of `wp-config-sample
 
 Ymir sets the values these constants use on every deployment. See [reserved environment variables][13].
 
+The build then extracts your assets. For a WordPress project, every file in your build that isn't a PHP, `.mo` or `.po` file is uploaded to your environment's public asset storage, except hidden files. This includes files at the root of your project and in `wp-content`. The build doesn't copy `wp-content/uploads` or files that your `.gitignore` file ignores. Keep database exports, backups, logs and other private files out of your project directory, or ignore them in your `.gitignore` file.
+
 ## Running on AWS Lambda [#wordpress-on-aws-lambda]
 
 Your project files are read-only on AWS Lambda, and the `/tmp` directory is the only writable directory. See the [PHP runtime reference][14] for what this means.

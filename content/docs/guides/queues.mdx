@@ -72,12 +72,12 @@ You can change them with the [`environment:variables:change`][6] command, and a 
 ymir artisan --environment=production queue:failed
 ```
 
-<Callout type="warn" title="Some failures aren't retried">
+<Callout type="warn" title="Some failures are retried late or not at all">
 
-With the Ymir Laravel bridge, PHP runtime and SQS event source mapping that Ymir creates, not every failure is retried:
+With the Ymir Laravel bridge, PHP runtime and SQS event source mapping that Ymir creates, not every failure is retried right away:
 
- * If a job's PHP process fails, such as when the job reaches its timeout or exits with a fatal error, the queue function still finishes successfully, so the job can be removed from the queue without being retried. Laravel only records a timed out job as failed if the job sets `$failOnTimeout` to `true`.
- * If the queue function invocation itself fails, such as when the whole function runs out of memory or reaches the queue's `timeout`, the job becomes eligible for delivery again when its SQS visibility timeout ends. Ymir sets that timeout to 90 minutes from receipt of the message. Polling, throttling or other failures can delay delivery further; this isn't a retry deadline. Laravel counts repeated deliveries as attempts.
+ * If a job's PHP process fails, such as when the job reaches its timeout or exits with a fatal error, or the queue function invocation itself fails, such as when the whole function runs out of memory or reaches the queue's `timeout`, the job becomes eligible for delivery again when its SQS visibility timeout ends. Ymir sets that timeout to 90 minutes from receipt of the message. Polling, throttling or other failures can delay delivery further; this isn't a retry deadline.
+ * Laravel counts each delivery as an attempt. With the default `SQS_TRIES` of `3`, a job that fails this way every time is recorded as failed when it's delivered a fourth time, without running again. This needs your application to boot: if every delivery fails before Laravel starts, such as with a fatal error during boot, the job isn't recorded and stays in the queue. A job that reaches its own timeout and sets `$failOnTimeout` to `true` is recorded as failed right away and isn't delivered again. This doesn't apply when the queue function invocation reaches the queue's `timeout` first.
  * Ymir doesn't create dead-letter queues. Jobs still in a queue when they reach its message retention period, four days by default in SQS, are deleted.
  * If your application is in maintenance mode when a queue function receives a job, the job is removed without running, unless forced processing is enabled with the `SQS_FORCE` environment variable. Don't use maintenance mode to pause a queue.
 

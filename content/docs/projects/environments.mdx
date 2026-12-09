@@ -26,6 +26,14 @@ Environments are separate sets of AWS resources, not a security boundary. Every 
 
 Putting environments in separate projects doesn't change this. A separate team only limits which Ymir users can see and manage them. To isolate infrastructure, you also need separately scoped AWS accounts, credentials, networks and databases. No Ymir project or team setting provides that isolation by itself.
 
+### The environment's IAM role [#environment-role]
+
+Your environment's Lambda functions run with the environment's IAM role. Ymir manages an inline policy on that role and rewrites it on every deployment, so changes you make to that policy in AWS don't last. The policy gives your functions the permissions that Ymir and most applications need, such as using S3 and DynamoDB, sending email with SES, invoking the environment's own Lambda functions and reading the environment's secrets.
+
+If your application needs other permissions, such as access to another AWS service or SES operations other than sending email, create a customer managed IAM policy and attach it to the role. Ymir only rewrites its own policy, so the policies you attach stay in place when you deploy. Every function in the environment, and any code you add to them, gets these permissions, so only grant what your application needs. To find the role, open one of the environment's functions in the AWS Lambda console and choose **Configuration** and then **Permissions**.
+
+If you delete the environment and its resources, Ymir detaches your managed policies before it deletes the role. It doesn't delete the policies themselves. Inline policies that you add to the role are deleted with it.
+
 ## Default environments
 
 Whenever you initialize a project with the [`init`][6] command, Ymir will create two environments: `staging` and `production`. The `init` command also applies the choices you make during the command, such as the database server, cache cluster and container image deployment, to both environments.

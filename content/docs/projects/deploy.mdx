@@ -34,6 +34,7 @@ The `build` command doesn't deploy anything, but it still needs to authenticate 
 The build doesn't use your project directory as is. The Ymir CLI copies your project files to `.ymir/build` first, and every later build step works on that copy. When copying your project files:
 
 * If your project has a `.gitignore` file, the Ymir CLI doesn't copy files that Git ignores. This includes directories such as `vendor` or `node_modules` if your `.gitignore` file lists them. Files that aren't ignored are copied even if you haven't committed them.
+* Files you committed are copied even if a `.gitignore` rule matches them, as long as your project is a Git repository and Git is installed. The Ymir CLI warns you about these files so you can fix the rule. This often happens with a pattern such as `web/app/themes/*` followed by `!web/app/themes/my-theme/**`, which can't re-include files inside a directory that Git ignores.
 * The Ymir CLI doesn't copy hidden files or directories, such as `.git` or `.env`. It also doesn't copy your `ymir.yml` file or, for WordPress, Bedrock and Radicle projects, the uploads directory.
 * Some project types add files back. WordPress projects always copy `wp-config.php` if it exists, and Laravel projects copy their `.env` files except `.env.example`.
 * You can copy additional paths, including ignored ones, using the [`include`][4] build option.

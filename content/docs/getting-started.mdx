@@ -35,7 +35,7 @@ Ymir requires AWS services that aren't available in all AWS regions. For that re
 
 To install and run the Ymir CLI, you need:
 
-* PHP 7.2.5 or higher with the `json`, `pdo`, `zip` and `zlib` extensions. That's the minimum the Ymir CLI supports, but you should use a [currently supported version of PHP][1].
+* PHP 8.1 or higher with the `json`, `pdo`, `zip` and `zlib` extensions. That's the minimum the Ymir CLI supports, but you should use a [currently supported version of PHP][1].
 * [Composer][2] to install the Ymir CLI.
 
 The PHP on your machine only runs the Ymir CLI and your local build commands. The PHP version your project runs on AWS depends on how an environment is deployed. With a zip archive, it comes from the environment's [`php`][12] option in your `ymir.yml` file. With a container image, it comes from the runtime image in the environment's [`Dockerfile`][23], and Ymir ignores the `php` option.

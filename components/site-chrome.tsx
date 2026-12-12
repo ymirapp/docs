@@ -107,7 +107,7 @@ export function SiteFooter() {
       </div>
       <div className={footerColumnClass}>
         <h2>Product</h2>
-        <a href="https://blog.ymirapp.com/category/case-study">Case Studies</a>
+        <a href={`${marketingUrl}/case-studies`}>Case Studies</a>
         <a href={agenciesUrl}>For Agencies</a>
         <a href={vectorUrl}>For Hosting Companies</a>
         <Link href="/">Documentation</Link>

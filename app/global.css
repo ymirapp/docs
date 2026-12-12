@@ -257,6 +257,7 @@ html > body[data-scroll-locked] {
 /* Inline code is a flat proof chip, as in the redesign. */
 .prose :where(code):not(:where(pre *, .not-prose, .not-prose *)) {
   font-size: 0.875em;
+  overflow-wrap: anywhere;
   padding: 2px 4px;
   border: 0;
   border-radius: 3px;

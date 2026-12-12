@@ -130,6 +130,11 @@ html > body[data-scroll-locked] {
   --removed-body-scroll-bar-size: 0px !important;
 }
 
+/* Fumadocs keeps its skip link clipped even while it has keyboard focus. */
+#nd-docs-layout > a[href='#nd-page']:focus-visible {
+  @apply not-sr-only fixed top-3 left-3 z-50 bg-paper px-4 py-2.5 text-ink underline underline-offset-4 outline-2 outline-offset-2 outline-signal;
+}
+
 /* Reading area for every docs page, matching the docs redesign: its page gutter and top spacing
    around a 72ch reading width. Full-width pages keep the Fumadocs width. */
 #nd-page {

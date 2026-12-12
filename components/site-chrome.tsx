@@ -98,7 +98,7 @@ export function SiteHeader() {
  */
 export function SiteFooter() {
   return (
-    <footer className="border-line max-compact:grid-cols-2 max-compact:gap-x-6 max-compact:gap-y-[38px] max-compact:px-7 max-compact:pt-[52px] max-compact:pb-[25px] text-bone grid grid-cols-[1.25fr_repeat(3,1fr)] gap-[45px] border-t bg-[#06130e] px-[5vw] pt-16 pb-[30px] font-sans antialiased max-xl:grid-cols-2">
+    <footer className="border-line max-compact:gap-x-6 max-compact:gap-y-[38px] max-compact:px-7 max-compact:pt-[52px] max-compact:pb-[25px] text-bone grid grid-cols-[1.25fr_repeat(3,1fr)] gap-[45px] border-t bg-[#06130e] px-[5vw] pt-16 pb-[30px] font-sans antialiased max-xl:grid-cols-3 max-sm:grid-cols-2">
       <div className="max-xl:col-span-full">
         <BrandLink />
         <p className="mt-4 max-w-[250px] text-sm leading-[1.5] text-[#94aa9e]">
@@ -116,7 +116,7 @@ export function SiteFooter() {
         <h2>Legal</h2>
         <a href={`${marketingUrl}/terms`}>Terms of Service</a>
       </div>
-      <div className={footerColumnClass}>
+      <div className={`${footerColumnClass} max-sm:col-start-2 max-sm:row-span-2 max-sm:row-start-2`}>
         <h2>Company</h2>
         <a href={`${marketingUrl}/about`}>About</a>
         <a href="https://blog.ymirapp.com">Blog</a>

@@ -138,6 +138,8 @@ When you use Cloudflare, the IP address that your application sees for a request
 
 So only trust the header if every request that reaches your application comes through Cloudflare. Cloudflare's [instructions for restoring visitor IP addresses][25] rely on this too. Ymir doesn't restrict your environment to Cloudflare traffic. Without that guarantee, don't copy the header into `REMOTE_ADDR`, and don't use it for login limits, blocking or other security decisions.
 
+Without an API gateway, the runtime sets `REMOTE_ADDR` to the [address that connected to CloudFront][29]. For a request that came through Cloudflare, that's a Cloudflare address. So if your application reads `CF-Connecting-IP` only when `REMOTE_ADDR` is in [Cloudflare's IP ranges][30], a request through the vanity domain can't choose its IP address. A request sent straight to the environment's function URL still can.
+
 [1]: https://cloudflare.com
 [2]: https://workers.cloudflare.com/
 [3]: https://www.cloudflare.com/plans/
@@ -166,3 +168,5 @@ So only trust the header if every request that reaches your application comes th
 [26]: /team-resources/dns#deleting-a-dns-zone
 [27]: https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/limitations/#hostname-coverage
 [28]: https://developers.cloudflare.com/ssl/edge-certificates/additional-options/always-use-https/
+[29]: /reference/php-runtime#client-ip-addresses
+[30]: https://www.cloudflare.com/ips/

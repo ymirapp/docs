@@ -13,6 +13,7 @@ import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { getPageMarkdownUrl } from '@/lib/shared';
 import { PageNavigation } from '@/components/page-navigation';
+import { OperationPicker, ResponseExamples } from '@/components/api-reference';
 import Link from 'fumadocs-core/link';
 import type { ReactNode } from 'react';
 
@@ -43,6 +44,8 @@ export default async function Page(props: PageProps<'/[[...slug]]'>) {
   const MDX = page.data.body;
   const markdownUrl = getPageMarkdownUrl(page).url;
   const isOverview = page.url === '/';
+  const isApi = page.url.startsWith('/api-reference/');
+  const toc = page.data.toc.filter(item => item.depth <= page.data.tocDepth);
   // The page's `content/docs/meta.json` separator, named like its sidebar group. The overview has none.
   const topic = getBreadcrumbItems(page.url, source.getPageTree(), { includeSeparator: true }).at(-1)?.name;
 
@@ -58,7 +61,8 @@ export default async function Page(props: PageProps<'/[[...slug]]'>) {
 
   return (
     <DocsPage
-      toc={page.data.toc.filter((item) => item.depth <= page.data.tocDepth)}
+      toc={toc}
+      className={isApi ? 'api-page' : undefined}
       tableOfContent={tocOptions}
       tableOfContentPopover={tocOptions}
       full={page.data.full}
@@ -77,11 +81,26 @@ export default async function Page(props: PageProps<'/[[...slug]]'>) {
     >
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
-      <MarkdownCopyButton markdownUrl={markdownUrl} />
+      {isApi ? (
+        <div className="api-actions">
+          <MarkdownCopyButton markdownUrl={markdownUrl} />
+          <a download href="/openapi.json">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 1v9M4 6l4 4 4-4M2 10v4h12v-4" stroke="currentColor" strokeWidth="1.3" />
+            </svg>
+            Download OpenAPI
+          </a>
+          {page.data.full && <OperationPicker items={toc} />}
+        </div>
+      ) : <MarkdownCopyButton markdownUrl={markdownUrl} />}
       <DocsBody className={isOverview ? 'overview' : undefined}>
+        {isApi && page.data.full && (
+          <p>Store your <Link href="/api-reference/overview#authentication">API token</Link> in <code>YMIR_API_TOKEN</code>. Use your own IDs and names in the examples.</p>
+        )}
         <MDX
           components={getMDXComponents({
             a: createRelativeLink(source, page),
+            ResponseExamples,
             ...(isOverview && overviewComponents),
           })}
         />

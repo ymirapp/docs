@@ -13,7 +13,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/check-mcp-origin.mjs",
+    "build": "next build && node scripts/check-api-reference.mjs && node scripts/check-mcp-origin.mjs",
     "start": "next start",
     "types:check": "next typegen && tsc --noEmit",
     "lint": "eslint"

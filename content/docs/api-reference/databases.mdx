@@ -1,0 +1,26 @@
+---
+title: Databases
+description: List, create and delete individual databases on a publicly accessible MySQL or PostgreSQL server.
+full: true
+tocDepth: 2
+---
+
+Use the [database server’s ID](/api-reference/database-servers#list-database-servers) for `database` in the URL. To manage databases on a private server, [connect with a database client](/team-resources/database-servers#connecting-to-a-private-database-server) instead.
+
+## List databases
+
+The server must be `available`. The response lists names rather than IDs, including databases you created outside Ymir. Use these names to [grant a database user access](/api-reference/database-users#create-a-database-user).
+
+<Operation id="getDatabases" />
+
+## Create a database
+
+You need `database:update` on the server’s team. You can submit the request while a public server is still provisioning. A `202` means Ymir queued the work. Once the server is available, [list its databases](#list-databases) to confirm the name appears.
+
+<Operation id="createDatabase" />
+
+## Delete a database
+
+[Export the database](/team-resources/database-servers#exporting-a-database) and verify the server ID and database name first. This drops the database and its data, even if the server is locked. The server and its other databases stay in place.
+
+<Operation id="deleteDatabase" />

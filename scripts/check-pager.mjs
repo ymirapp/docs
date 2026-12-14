@@ -48,6 +48,25 @@ const order = [
   '/reference/configuration',
   '/reference/php-runtime',
   '/reference/ymir-cli',
+  '/api-reference/overview',
+  '/api-reference/account',
+  '/api-reference/teams',
+  '/api-reference/cloud-providers',
+  '/api-reference/projects',
+  '/api-reference/environments',
+  '/api-reference/deployments',
+  '/api-reference/invocations',
+  '/api-reference/secrets',
+  '/api-reference/networks',
+  '/api-reference/bastion-hosts',
+  '/api-reference/caches',
+  '/api-reference/database-servers',
+  '/api-reference/databases',
+  '/api-reference/database-users',
+  '/api-reference/dns-zones',
+  '/api-reference/dns-records',
+  '/api-reference/certificates',
+  '/api-reference/email-identities',
 ];
 
 const label = 'Previous and next documentation pages';
@@ -96,7 +115,7 @@ const rule = 'rgba(7, 24, 18, 0.18)';
 
 for (const width of [1400, 390]) {
   await page.setViewportSize({ width, height: 900 });
-  for (const path of ['/getting-started', '/reference/ymir-cli']) {
+  for (const path of ['/getting-started', order.at(-1)]) {
     const where = `${path} at ${width}px`;
     await page.goto(new URL(path, baseUrl).href);
     const nav = page.locator(`nav[aria-label="${label}"]`);
@@ -120,7 +139,7 @@ for (const width of [1400, 390]) {
 
     close(result.gap, 48, `${where}: body to pager`);
     assert.deepEqual([result.icons, result.generated], [0, []], `${where}: no arrows or generated labels`);
-    assert.equal(result.cards.length, path === '/reference/ymir-cli' ? 1 : 2, `${where}: cards`);
+    assert.equal(result.cards.length, path === order.at(-1) ? 1 : 2, `${where}: cards`);
     for (const card of result.cards) {
       assert.deepEqual([card.padding, card.borderRadius, card.borderWidth, card.borderColor, card.textAlign], ['20px', '0px', '1px', rule, 'start'], `${where}: card surface`);
       const [direction, title, summary] = card.rows;

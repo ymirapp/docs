@@ -1,0 +1,8 @@
+{
+  "pages": [
+    "overview", "account", "teams", "cloud-providers", "projects", "environments",
+    "deployments", "invocations", "secrets", "networks", "bastion-hosts", "caches",
+    "database-servers", "databases", "database-users", "dns-zones", "dns-records",
+    "certificates", "email-identities"
+  ]
+}

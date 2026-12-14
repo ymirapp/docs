@@ -1,0 +1,18 @@
+---
+title: Account
+description: Create an access token and check which Ymir account it belongs to.
+full: true
+tocDepth: 2
+---
+
+## Create an access token
+
+Sign in with your email and password instead of a bearer token. If you use two-factor authentication, include `authentication_code` as a string. Choose a different `host` for each client. Creating a token revokes all your existing tokens with that name, so a retry replaces the token from the first request.
+
+<Operation id="createAccessToken" />
+
+## Get the authenticated user
+
+Check the returned `id` or `email` before running a script that changes team resources. To see which teams this user belongs to, [list teams](/api-reference/teams#list-teams).
+
+<Operation id="getAuthenticatedUser" />

@@ -1,0 +1,44 @@
+---
+title: Networks
+description: List, create and delete networks and manage their NAT gateways.
+full: true
+tocDepth: 2
+---
+
+A [network](/team-resources/networks) is a VPC in one AWS region. If it has a bastion host, the network response includes its SSH private key. Keep the response out of logs.
+
+## List networks
+
+Check `provider.id` and `region` before choosing a network by name. The same name can appear on another cloud provider connection or in another region.
+
+<Operation id="getTeamNetworks" />
+
+## Get a network
+
+After creating a network or changing its NAT gateway, check `status` as well as `has_nat_gateway`. The flag can change while Ymir is still provisioning the network.
+
+<Operation id="getNetwork" />
+
+## Create a network
+
+Choose the same cloud provider connection and region as your project. Save the returned `id` and [check the network](#get-a-network) until `status` is `available` or `failed`. New networks start without a NAT gateway.
+
+<Operation id="createNetwork" />
+
+## Delete a network
+
+Ymir blocks deletion while the network has a database server or cache, but doesn’t check for connected environments. [Move those environments off the network and redeploy them](/team-resources/networks#delete-a-network) before deleting it. Deletion also removes the NAT gateway and bastion host.
+
+<Operation id="deleteNetwork" />
+
+## Add a NAT gateway
+
+The gateway gives the network’s private subnets outbound internet access. AWS charges by the hour and for the data the gateway processes. [Check the network](#get-a-network) for `has_nat_gateway: true` and `status: available` before relying on it.
+
+<Operation id="addNatGateway" />
+
+## Remove a NAT gateway
+
+First check that no environment or other resource on the private subnets needs internet access. [Removing the gateway](/team-resources/networks#nat-gateway) cuts off outbound access for all of them. Deploying an environment connected to the network adds the gateway back.
+
+<Operation id="removeNatGateway" />

@@ -1,0 +1,50 @@
+---
+title: Database servers
+description: Provision MySQL or PostgreSQL servers, check their status and manage storage, deletion protection and master passwords.
+full: true
+tocDepth: 2
+---
+
+A [database server](/team-resources/database-servers) is an Amazon RDS instance or an Aurora serverless cluster. Keep responses out of logs. The nested `network` can include a bastion host’s SSH private key.
+
+## List database servers
+
+Check `provider.id` and `region` to distinguish servers with the same name. Use the server’s numeric `id` when managing its [databases](/api-reference/databases) and [database users](/api-reference/database-users).
+
+<Operation id="getTeamDatabaseServers" />
+
+## Get a database server
+
+After creating a server, check `status` until it’s `available` or `failed`. Wait for `available` before connecting to `endpoint`. If the server is private, [connect through a bastion host](/team-resources/database-servers#connecting-to-a-private-database-server).
+
+<Operation id="getDatabaseServer" />
+
+## Create a database server
+
+Choose a [server type](/api-reference/cloud-providers#list-database-server-types) that matches your engine. Servers are private by default. For a private server, Ymir adds a [billable NAT gateway](/guides/aws-costs#networks-nat-gateways-and-bastion-hosts) if the network doesn’t have one. Save the master password securely when you receive the `201` response. You can’t retrieve it later.
+
+<Operation id="createDatabaseServer" />
+
+## Update a database server
+
+You can change an available instance’s type or increase its maximum storage. Changing the type interrupts connections for a few minutes. You can’t reduce storage, change the engine, network or public access, or update an Aurora serverless cluster.
+
+<Operation id="updateDatabaseServer" />
+
+## Lock or unlock a database server
+
+Set `locked` to `true` to prevent deletion in both Ymir and AWS. The lock protects the server, not individual databases or users. Set it to `false` before deleting the server.
+
+<Operation id="changeDatabaseServerLock" />
+
+## Rotate the master password
+
+Send no request body. Each request generates a new master password, so don’t retry automatically. Save the password securely and redeploy any environments that use the master account. AWS can take a few minutes to apply the change.
+
+<Operation id="rotateDatabaseServerPassword" />
+
+## Delete a database server
+
+[Back up the data and test the restore](/team-resources/database-servers#backing-up-and-recovering-databases) before you [unlock the server](#lock-or-unlock-a-database-server). Deletion removes every database on the server. Ymir doesn’t take a final snapshot, and you can’t cancel deletion once it starts.
+
+<Operation id="deleteDatabaseServer" />

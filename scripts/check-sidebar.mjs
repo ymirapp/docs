@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 
 const baseUrl = process.argv[2] ?? 'http://127.0.0.1:3000';
 const quickLinks = ['/'];
-const groups = ['Start here', 'Projects', 'Applications', 'Team resources', 'Guides', 'Compatibility', 'Reference'];
+const groups = ['Start here', 'Projects', 'Applications', 'Team resources', 'Guides', 'Compatibility', 'Reference', 'API reference'];
 
 const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
 
@@ -25,7 +25,7 @@ async function sidebar(path) {
 
 // The canonical page list comes from the page tree.
 const pages = [...(await get('/llms.txt')).matchAll(/\]\((\/[^)]*)\)/g)].map((match) => match[1]);
-assert.equal(new Set(pages).size, 38, 'canonical pages');
+assert.equal(new Set(pages).size, 58, 'canonical pages');
 
 const home = await sidebar('/');
 assert.deepEqual(home.links.map((link) => link.href), quickLinks, 'home shows only the quick link');
@@ -45,7 +45,7 @@ assert.deepEqual(bedrock.links.slice(quickLinks.length).map((link) => link.label
 const queues = await sidebar('/guides/queues');
 assert.deepEqual(
   queues.links.slice(quickLinks.length).map((link) => link.label),
-  ['Automated deployment', 'AWS costs', 'Cloudflare', 'Container image deployment', 'Domain mapping', 'Firewall', 'GD PHP extension', 'Lambda scaling', 'Logging service', 'Migrating to Ymir', 'New Relic', 'Object cache', 'Queues'],
+  ['Automated deployment', 'AWS costs', 'Cloudflare', 'Container image deployment', 'Domain mapping', 'Firewall', 'GD PHP extension', 'Image processing', 'Lambda scaling', 'Migrating to Ymir', 'New Relic', 'Object cache', 'Queues'],
   'Guides labels',
 );
 
@@ -99,6 +99,7 @@ for (const page of pages) {
   assert.equal(openGroups.length, page === '/' ? 0 : 1, `${page} open group`);
   assert.deepEqual(groupLabels, [...groupLabels].sort(collator.compare), `${page} open group alphabetical`);
   assert.equal(page.startsWith('/reference/'), openGroups.includes('Reference'), `${page} Reference group`);
+  assert.equal(page.startsWith('/api-reference/'), openGroups.includes('API reference'), `${page} API reference group`);
   // The breadcrumb names the open sidebar group under a link home; the overview has none.
   assert.equal(
     breadcrumb,

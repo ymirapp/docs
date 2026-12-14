@@ -1,0 +1,58 @@
+---
+title: Cloud providers
+description: Connect a team to AWS and look up supported regions, cache types and database server types.
+full: true
+tocDepth: 2
+---
+
+A cloud provider connection links a team to an AWS account. The examples for regions, cache types and database server types show only part of each response.
+
+The team owner and **Administrators** can create, update and delete connections. **Contributors** can create and update connections, but can delete only `pending` ones. The dashboard doesn’t offer provider permissions under [Custom permissions](/teams#permissions).
+
+## List cloud provider connections
+
+Use `status=connected` to find a connection for a new project. If you interrupted setup, use `status=pending` to find the connection you started. [Get that connection](#get-a-cloud-provider-connection) to retrieve its IAM role setup details instead of creating another one.
+
+<Operation id="getTeamCloudProviders" />
+
+## Create a cloud provider connection
+
+You need `provider:create` on the team. Send only a name. Ymir creates a `pending` connection and returns `authentication.assume_role`. Use those values to [create the IAM role in your AWS account](/getting-started#connecting-with-an-iam-role), then [update the same connection](#update-a-cloud-provider-connection) with the role ARN.
+
+<Operation id="createCloudProvider" />
+
+## Get a cloud provider connection
+
+Any team member can check the status and authentication method. To see `authentication.assume_role`, you need `provider:create` for a pending connection or `provider:update` for a connected or disconnected one. The setup details can appear even if the connection currently uses an access key.
+
+<Operation id="getCloudProvider" />
+
+## Update a cloud provider connection
+
+Send `name`, `credentials` or both. A rename alone leaves the status unchanged. To connect or reconnect, send `credentials.role_arn` (recommended) or the pair `credentials.key` and `credentials.secret`. Ymir validates the credentials before saving either change and sets the status to `connected` on success.
+
+<Operation id="updateCloudProvider" />
+
+## Delete a cloud provider connection
+
+Wait for Ymir to finish deleting any projects and resources you want to remove before you delete the connection. Ymir can’t manage them through that connection afterwards. Resources left in AWS keep running and incur charges. Ymir doesn’t revoke the IAM role or access key.
+
+<Operation id="deleteCloudProvider" />
+
+## List supported regions
+
+Use a region code such as `us-east-1`, not its display name, as the `region` when creating a project or network. The list covers the regions Ymir supports, not every AWS region.
+
+<Operation id="getCloudProviderRegions" />
+
+## List cache types
+
+Use a key such as `cache.t4g.micro` as the `type` when creating or resizing a cache. Compare `price.redis` or `price.valkey` for your chosen engine. These are monthly estimates, not live AWS prices.
+
+<Operation id="getCacheTypes" />
+
+## List database server types
+
+Use a key such as `db.t4g.micro` as the `type` for an RDS instance. For an Aurora serverless cluster, choose `aurora-mysql` or `aurora-postgresql` to match your engine. Only instance types are valid when resizing a database server.
+
+<Operation id="getDatabaseServerTypes" />

@@ -1,0 +1,18 @@
+---
+title: Invocations
+description: Run a command on an environment’s console function and check its output.
+full: true
+tocDepth: 2
+---
+
+## Create an invocation
+
+Ymir uses the most recent successful deployment. A `201` means Ymir created the invocation. [Check the result](#get-an-invocation) with the returned `id` instead of submitting the request again, which could run the command twice.
+
+<Operation id="createInvocation" />
+
+## Get an invocation
+
+Check again while `status` is `pending` or `running`. If the invocation `failed`, there may be no result. If it `finished`, check `result.exitCode` for the command’s outcome. A nonzero exit code means the command reported an error.
+
+<Operation id="getInvocation" />

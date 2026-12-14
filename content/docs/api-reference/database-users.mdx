@@ -1,0 +1,32 @@
+---
+title: Database users
+description: Manage database users, choose which databases they can access and rotate their passwords.
+full: true
+tocDepth: 2
+---
+
+The [database server](/api-reference/database-servers#get-a-database-server) must be `available`. These operations manage individual users, not the server’s [master account](/api-reference/database-servers#rotate-the-master-password).
+
+## List database users
+
+Only users managed by Ymir appear here. Users you created directly in MySQL or PostgreSQL won’t appear. Use the numeric `id` from this list, not the username, to rotate a password or delete a user.
+
+<Operation id="getDatabaseUsers" />
+
+## Create a database user
+
+Pass only the [database names](/api-reference/databases#list-databases) the user needs. An empty list grants broad access on a public server. Save the generated password securely because you can’t retrieve it later. On a [private server](/team-resources/database-servers#connecting-to-a-private-database-server), you must also create the account with that password and grant access yourself.
+
+<Operation id="createDatabaseUser" />
+
+## Rotate a database user’s password
+
+Each request generates a new password. On a private server, set the returned password on the database account yourself. Redeploy environments that use this user so they pick up the new password.
+
+<Operation id="rotateDatabaseUserPassword" />
+
+## Delete a database user
+
+Move any applications using this account to another user first. On a public server, Ymir queues account deletion. On a private server, removing the Ymir record doesn’t revoke access. Delete the account on the server yourself.
+
+<Operation id="deleteDatabaseUser" />

@@ -52,12 +52,14 @@
   --text-lead--line-height: 1.55;
 }
 
-/* Callout colors are only referenced from inline styles, so they must stay `static`. */
+/* Keep colors used only by inline callout styles and the separate API reference stylesheet. */
 @theme static {
   --color-fd-info: #2f7a54;
   --color-fd-success: #2f7a54;
   --color-fd-warning: #94620b;
   --color-fd-error: #b3402e;
+  --color-warn-text: #7a5804;
+  --color-bad-text: #9e3d27;
 }
 
 /* Forest surface for the sidebar. */

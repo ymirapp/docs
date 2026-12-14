@@ -1,0 +1,30 @@
+---
+title: Email identities
+description: Register a domain or email address with Amazon SES and check its verification status.
+full: true
+tocDepth: 2
+---
+
+## List email identities
+
+The same name can appear in several regions. Match the provider and region to your project before choosing an `id`. A verified domain covers addresses at that domain and its subdomains. An email address identity covers only that address.
+
+<Operation id="getTeamEmailIdentities" />
+
+## Get an email identity
+
+Check `verified` to see whether SES has verified the identity. For a domain, publish every CNAME in `dkim_authentication_records` at your DNS provider. If `managed` is `true`, Ymir adds them for you, but the domain must use [the zone’s name servers](/api-reference/dns-zones#get-a-dns-zone).
+
+<Operation id="getEmailIdentity" />
+
+## Create an email identity
+
+Send `region` and exactly one of `domain` or `email`. The name must be unique within that region for your team. Ymir reuses an existing SES identity in the same AWS account and region. For a new email address, follow the link in the [verification email](/team-resources/email#verifying-an-email-address-identity).
+
+<Operation id="createEmailIdentity" />
+
+## Delete an email identity
+
+Check every project that sends email through this AWS account and region. Once deletion finishes, SES rejects mail from addresses that no other verified identity covers. Ymir removes the DKIM records it manages, but you need to remove any records you added at another DNS provider.
+
+<Operation id="deleteEmailIdentity" />

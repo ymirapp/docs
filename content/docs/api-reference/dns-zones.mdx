@@ -1,0 +1,30 @@
+---
+title: DNS zones
+description: Manage Route 53 hosted zones and find the name servers for a domain or subdomain.
+full: true
+tocDepth: 2
+---
+
+## List DNS zones
+
+Your team can have only one zone for a given domain, even across different AWS accounts. Match `domain_name` and use the zone’s numeric `id` to [list its records](/api-reference/dns-records#list-dns-records).
+
+<Operation id="getTeamDnsZones" />
+
+## Get a DNS zone
+
+The `name_servers` array tells you which servers Route 53 assigned, not whether the domain uses them. If it’s empty, check the zone again before changing delegation.
+
+<Operation id="getDnsZone" />
+
+## Create a DNS zone
+
+Ymir creates a billable Route 53 hosted zone in the provider’s AWS account. It doesn’t copy existing records or change the domain’s name servers. [Prepare and check the records](/team-resources/dns#moving-a-domains-dns-to-ymir) before you delegate the domain at your registrar or the subdomain in its parent zone.
+
+<Operation id="createDnsZone" />
+
+## Delete a DNS zone
+
+Move DNS to another provider and wait for the switch to finish first. Ymir deletes the hosted zone in the background, including records you added outside Ymir. [Deletion can fail partway](/team-resources/dns#deleting-a-dns-zone) and Ymir won’t restore records it already deleted.
+
+<Operation id="deleteDnsZone" />

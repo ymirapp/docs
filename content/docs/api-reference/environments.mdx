@@ -1,0 +1,66 @@
+---
+title: Environments
+description: Manage project environments, read logs and metrics, change variables, sign uploads and invalidate the CloudFront cache.
+full: true
+tocDepth: 2
+---
+
+## List environments
+
+Use the environment’s `name`, such as `staging`, in request URLs. Neither its numeric `id` nor its `full_name` identifies it in those URLs.
+
+<Operation id="getEnvironments" />
+
+## Get an environment
+
+Check `content_delivery_network.status` to see whether the CloudFront distribution is `available`. The gateway and distribution can both be `null` just after you create an environment.
+
+<Operation id="getEnvironment" />
+
+## Create an environment
+
+Ymir starts creating the S3 buckets, API gateway and CloudFront distribution in the background. Add the new environment to [ymir.yml](/reference/configuration#environments) and [deploy](/projects/deploy) to create its Lambda functions. Ymir doesn’t copy another environment’s files or settings.
+
+<Operation id="createEnvironment" />
+
+## Get environment logs
+
+Set `since` to a recent Unix timestamp in **milliseconds**. To get the 20 newest events with the latest first, use `limit=20&order=desc`. Ymir filters out Lambda’s `START`, `END` and `REPORT` lines and some runtime messages. Use [CloudWatch Logs](/projects/logs) for the unfiltered log.
+
+<Operation id="getEnvironmentLogs" />
+
+## Get environment metrics
+
+Choose a time range with `period`. Ymir groups samples by minute for ranges up to `1h`, then uses longer intervals for longer ranges. The `cost_` fields are estimates in US dollars, not charges from your AWS bill.
+
+<Operation id="getEnvironmentMetrics" />
+
+## Get environment variables
+
+Any team member can read the values on the `website` function after the first deployment. This doesn’t show the `console` or queue functions’ settings. Don’t log the response. Store sensitive values as [secrets](/projects/environments#secrets) instead.
+
+<Operation id="getEnvironmentVariables" />
+
+## Change environment variables
+
+Send just the variables you want to change. Setting `overwrite` to `true` removes omitted variables. Ymir updates the `website`, `console` and queue functions separately in the background. [Wait for the changes](/projects/environments#managing-environment-variables) before you deploy or redeploy to publish them.
+
+<Operation id="changeEnvironmentVariables" />
+
+## Sign file uploads
+
+Send file paths, not file contents. Ymir creates the S3 bucket if it’s missing. For each path, `PUT` the file to the returned `uri` with the supplied `headers`, without your Ymir token. Keep the signed URL private and only upload files meant for public access.
+
+<Operation id="getSignedUploads" />
+
+## Invalidate the environment cache
+
+You need `deployment:create` to invalidate CloudFront paths. Omit `paths` to invalidate everything or supply specific paths such as `/images/cover.jpg`. Sending `[]` does nothing. This doesn’t clear your application’s cache.
+
+<Operation id="invalidateEnvironmentCache" />
+
+## Delete an environment
+
+[Back up uploads and drain queues](/projects/environments#before-deleting-an-environment) first. Ymir deletes the environment and its vanity DNS record but keeps its AWS resources by default. Those resources can keep running and incurring charges. Set `delete_resources` to `true` only if you also want to permanently delete them, including uploaded files.
+
+<Operation id="deleteEnvironment" />

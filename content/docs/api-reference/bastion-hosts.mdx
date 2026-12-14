@@ -1,0 +1,26 @@
+---
+title: Bastion hosts
+description: Add, inspect or remove a network’s bastion host for SSH access to private resources.
+full: true
+tocDepth: 2
+---
+
+A [bastion host](/team-resources/networks#bastion-host) is an EC2 instance that AWS bills while it runs. Both the create and get responses include its SSH private key. Never log these responses or share them in support requests.
+
+## Get a bastion host
+
+Use the host’s `id`, not the network’s. You can find it in `bastion_host.id` when you [get the network](/api-reference/networks#get-a-network). Wait for `status` to be `available` and `endpoint` to have a value before connecting.
+
+<Operation id="getBastionHost" />
+
+## Add a bastion host
+
+Each network can have one bastion host. Send no request body. Ymir returns the host’s `id` and keys before the instance is ready. Store `private_key` securely and [check the host’s status](#get-a-bastion-host) with its ID.
+
+<Operation id="addBastionHost" />
+
+## Remove a bastion host
+
+Use the network ID for removal. Deleting the instance ends every SSH session and tunnel through it. Remove the old host entry from your SSH configuration once the deletion finishes.
+
+<Operation id="removeBastionHost" />

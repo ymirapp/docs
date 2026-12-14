@@ -1,0 +1,30 @@
+---
+title: Certificates
+description: Request SSL certificates, get the DNS records for validation and check whether AWS has issued a certificate.
+full: true
+tocDepth: 2
+---
+
+## List certificates
+
+Before requesting another certificate, check for one that covers your [mapped domains](/guides/domain-mapping) in the project’s AWS account and region. Use its `id` to check validation if its status is `pending`.
+
+<Operation id="getTeamCertificates" />
+
+## Get a certificate
+
+For each domain where `managed` is `false`, publish the CNAME in `validation_record` at your DNS provider. If the record is still `[]` on a pending certificate, check again later. Keep the records in place after the status changes to `issued` so AWS can [renew the certificate](/team-resources/ssl-certificates#validating-your-ssl-certificate).
+
+<Operation id="getCertificate" />
+
+## Request a certificate
+
+Use your project’s cloud provider and region. Include every name you need: `*.example.com` covers `www.example.com` but not `example.com`. A `201` means Ymir saved the request. [Check the certificate](#get-a-certificate) for DNS records and wait for `issued` before deploying.
+
+<Operation id="createCertificate" />
+
+## Delete a certificate
+
+Check that another issued certificate covers any domains you still need. Ymir checks with AWS before queuing deletion and returns `409` if the certificate is in use, even if an earlier response showed `in_use` as `false`.
+
+<Operation id="deleteCertificate" />

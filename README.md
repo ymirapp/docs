@@ -32,6 +32,12 @@ $ npm run lint
 $ npm run build
 ```
 
+## Updating the API reference
+
+The modules in `openapi/` define the downloadable `/openapi.json` document and supply the HTTP details and synthetic examples for `content/docs/api-reference/`. Check changes against the platform’s `routes/api.php`, requests, resources and API tests. The docs build doesn’t read the platform repository.
+
+On the resource page, use the operation’s `summary` as an `##` heading, write one paragraph explaining the operation, then add `<Operation id="getDeployment" />` with its `operationId`. Keep existing heading links stable. `npm run build` checks that each operation appears once and reaches search and Markdown.
+
 ## Links
 
  * [Documentation][2]

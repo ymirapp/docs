@@ -1,0 +1,68 @@
+---
+title: Deployments
+description: Check a deployment’s status, upload a build or roll back an environment.
+full: true
+tocDepth: 2
+---
+
+The examples abbreviate the project configuration and deployment steps.
+
+## Get a deployment
+
+The API returns `200` even when a deployment fails. Check `status` for the outcome. If it’s `failed`, read `failed_message` and look for the failed task in `steps`.
+
+<Operation id="getDeployment" />
+
+## List deployments
+
+Find the most recent deployment for an environment. Use its `id` to [check progress](#get-a-deployment) or [cancel it](#cancel-a-deployment).
+
+<Operation id="getDeployments" />
+
+## Create a deployment
+
+Create a `pending` deployment from your [project configuration](/reference/configuration). Upload the [ZIP archive](#get-a-zip-upload-url) or [container image](#get-an-image-destination) and any [assets](#sign-asset-uploads) before you [start the deployment](#start-a-deployment). The [Ymir CLI](/projects/deploy) handles these steps for you.
+
+<Operation id="createDeployment" />
+
+## Get a ZIP upload URL
+
+Request a signed URL from Ymir. Ymir creates the private bucket if it doesn’t exist. Then send the ZIP archive to `upload_url` with a `PUT` request **without your Ymir API token**. Keep the signed URL private.
+
+<Operation id="getDeploymentArtifact" />
+
+## Get an image destination
+
+Ymir creates the Amazon ECR repository if needed. Decode `authorization_token` from Base64 to get `username:password`. Use those credentials to sign in to the registry host in `image_uri`. Push your [container image](/projects/deploy) to the full `image_uri`, including the deployment UUID tag. Keep the token private.
+
+<Operation id="getDeploymentContainerImage" />
+
+## Sign asset uploads
+
+Send the asset paths and hashes to Ymir. Then send a `PUT` request to each signed `uri` with the returned `headers`, without your Ymir API token. For `store`, send the file contents as the request body. For `copy`, send no body. Amazon S3 copies the unchanged file from the last successful deployment.
+
+<Operation id="getSignedAssets" />
+
+## Start a deployment
+
+Only the user who created a `pending` deployment can start it. Send no request body. A `202` means Ymir accepted the request. [Check the deployment](#get-a-deployment) until its status is `finished`, `failed`, `cancelled` or `timed_out`.
+
+<Operation id="startDeployment" />
+
+## Cancel a deployment
+
+Ymir cancels a `pending` deployment immediately. A `running` deployment moves to `cancelling` first. [Check its status](#get-a-deployment) to confirm the result.
+
+<Operation id="cancelDeployment" />
+
+## Create a redeployment
+
+Reuse the environment’s most recent deployment. [Start the redeployment](#start-a-deployment) with the new ID that Ymir returns.
+
+<Operation id="createRedeployment" />
+
+## Create a rollback
+
+Choose a [previous deployment](#list-deployments) with a status of `finished` in the same environment. [Start the rollback](#start-a-deployment) with the new ID, rather than the ID you supplied.
+
+<Operation id="createRollback" />

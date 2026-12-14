@@ -1,0 +1,39 @@
+---
+title: Ymir HTTP API
+navTitle: About the API
+description: Authenticate a request, check your permissions and handle responses from the API that powers the Ymir CLI.
+---
+
+The base URL is `https://ymirapp.com/api`. Add the path shown for each operation, replacing placeholders such as `{team}` with your own values. You can also [download the OpenAPI 3.1 document](/openapi.json) to import the operations and examples into an API client.
+
+## Authentication
+
+[Create an API token](/guides/automated-deployment#creating-an-api-token) in your account and store it in `YMIR_API_TOKEN`. Send it as a bearer token on every request except [creating a token](/api-reference/account#create-an-access-token). To check which user you’re acting as, request `/user`:
+
+<ApiExample id="getAuthenticatedUser" />
+
+Tokens don’t expire. Keep them out of source control and logs. [Revoke a token](/guides/automated-deployment#revoking-an-api-token) if you no longer need it or it might have leaked.
+
+## Permissions and subscriptions
+
+Your token has your permissions on **every team you belong to**. If you get a `403`, compare the operation’s requirements with your [team permissions](/teams#permissions). Some operations depend on who created the resource. For example, only the person who created a deployment can start it, even if someone else owns the team.
+
+Use [List teams](/api-reference/teams#list-teams) to find a team ID, then [list its projects](/api-reference/projects#list-team-projects). Operations that list `402` also check the subscription of the [active team’s](/api-reference/teams#get-the-active-team) owner. Passing a team ID in a URL doesn’t switch your active team.
+
+## Requests and responses
+
+Send `Accept: application/json`. When the operation takes a JSON body, also send `Content-Type: application/json`. The examples use fictional data. Replace the example IDs and names before making a request. Changes can affect running applications and incur AWS charges.
+
+Read the JSON object or array directly. There’s no `data` wrapper. A `201` means Ymir created the resource. A `202` means Ymir accepted the request and returns `{}`. Check the resource before assuming the work finished or submitting the request again. For example, [Get a deployment](/api-reference/deployments#get-a-deployment) can return `200` with a `failed` status.
+
+## Errors
+
+Read `message` for the reason. A `401` means Ymir couldn’t authenticate the request. A `403` means the authenticated user can’t perform that operation. For a `404`, check each ID in the path and the environment name. For a `409`, check the resource’s current state before trying again.
+
+A `422` means Ymir couldn’t process your input. When the response includes `errors`, each key identifies a field and its value lists the problems. For example, for [Create a deployment](/api-reference/deployments#create-a-deployment), correct `assets_hash` or omit it if you have no assets:
+
+<ApiExample id="createDeployment" status="422" />
+
+## Rate limits
+
+Ymir allows 120 requests per minute per API token. Without a token the limit is 60 requests per minute. Token creation has a separate limit of 10 requests per minute. If you get `429`, wait the number of seconds in the `Retry-After` header before trying again.

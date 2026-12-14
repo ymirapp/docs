@@ -1,0 +1,38 @@
+---
+title: Caches
+description: List, create, resize and delete Valkey or Redis cache clusters.
+full: true
+tocDepth: 2
+---
+
+These operations manage [cache clusters](/team-resources/caches), not your content delivery network’s cache. If the cluster’s network has a bastion host, the response can include its SSH private key. Keep it out of logs.
+
+## List caches
+
+Use `network.id` to find the clusters on a particular network. Save the cache’s own `id` to check its status, change its type or delete it.
+
+<Operation id="getTeamCaches" />
+
+## Get a cache
+
+After creating a cluster, check `status` until it’s `available` or `failed`. The `endpoint` is private. To connect from your computer, use a [cache tunnel](/team-resources/caches#connecting-to-a-cache-cluster).
+
+<Operation id="getCache" />
+
+## Create a cache
+
+Send both `engine` and `type`. Unlike the CLI, the API doesn’t choose a default engine. If the network has no NAT gateway, Ymir adds one automatically. AWS [charges for the gateway](/team-resources/networks#lambda-functions-and-the-internet) as well as the cache.
+
+<Operation id="createCache" />
+
+## Update a cache
+
+You can change only the `type` of an `available` cache. Ymir saves the new type before AWS finishes resizing the cluster, so a `202` doesn’t mean the resize is complete. Plan for a brief interruption.
+
+<Operation id="updateCache" />
+
+## Delete a cache
+
+Move any applications using this cluster to a replacement first. Deleting the cache leaves the network’s NAT gateway in place. [Remove the gateway](/api-reference/networks#remove-a-nat-gateway) only if nothing on the network still needs it.
+
+<Operation id="deleteCache" />

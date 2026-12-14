@@ -36,5 +36,5 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!api/|_next/|llms|images/|.*\\.(?:png|ico|svg|webmanifest|txt|xml|woff2?)$).*)'],
+  matcher: ['/((?!api/|_next/|llms|images/|openapi\\.json$|.*\\.(?:png|ico|svg|webmanifest|txt|xml|woff2?)$).*)'],
 };

@@ -1,0 +1,30 @@
+---
+title: Teams
+description: Find a team ID, check your active team or create a team.
+full: true
+tocDepth: 2
+---
+
+## List teams
+
+Find the `id` to use when requesting a team’s projects, cloud provider connections or other resources. The list includes teams you own and teams you’ve joined. It doesn’t mark which one is active.
+
+<Operation id="getTeams" />
+
+## Create a team
+
+The authenticated user becomes the [team owner](/teams#team-ownership-and-billing). Creating a team doesn’t connect it to AWS. Use the returned `id` to [create a cloud provider connection](/api-reference/cloud-providers#create-a-cloud-provider-connection).
+
+<Operation id="createTeam" />
+
+## Get the active team
+
+This is the team selected on the dashboard. If none is active, Ymir selects the first team you belong to and saves that choice. The [Ymir CLI keeps its own selection](/teams#your-active-team) after login, so it can use a different team.
+
+<Operation id="getActiveTeam" />
+
+## Get a team
+
+Use the numeric team ID to confirm the team’s name and owner without switching your active team. You must belong to the team.
+
+<Operation id="getTeam" />

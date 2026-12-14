@@ -1,4 +1,5 @@
 import { defineConfig, defineDocs } from 'fumadocs-mdx/config';
+import { remarkOperations } from './openapi/remark.mjs';
 import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
 import { z } from 'zod';
 import { replaceSource } from 'fumadocs-core/mdx-plugins/stringifier';
@@ -105,7 +106,7 @@ export const docs = defineDocs({
 
 export default defineConfig({
   mdxOptions: {
-    remarkPlugins: [remarkDocumentationMarkdown],
+    remarkPlugins: [remarkOperations, remarkDocumentationMarkdown],
     // Index code blocks too, so commands, options and configuration keys that only appear in
     // examples are searchable.
     remarkStructureOptions: {

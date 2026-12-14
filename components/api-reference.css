@@ -1,0 +1,269 @@
+#nd-page.api-page {
+  padding-top: 36px;
+}
+
+.api-page .page-breadcrumb {
+  margin-bottom: 14px;
+}
+
+#nd-page.api-page > h1 + p {
+  max-width: 66ch;
+  margin-top: 12px;
+}
+
+#nd-page.api-page > .prose {
+  margin-top: 6px;
+}
+
+.api-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin: 10px 0 14px;
+  font-size: 0.875rem;
+}
+
+.api-actions > :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0;
+  color: var(--color-copy);
+  font-size: inherit;
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.api-actions > :is(a, button):hover,
+.api-operation summary:hover strong {
+  color: var(--color-action);
+}
+
+.api-page .prose > p {
+  max-width: 72ch;
+}
+
+.api-page h2:has(+ .api-operation) {
+  margin: 32px 0 14px;
+  padding-top: 26px;
+  border-top: 1px solid var(--color-fd-border);
+  font-size: 1.5rem;
+  scroll-margin-top: 90px;
+}
+
+.api-operation {
+  display: grid;
+  column-gap: 36px;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  grid-template-rows: auto auto 1fr;
+}
+
+.api-operation > p {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--color-fd-muted);
+  margin: 0 0 18px;
+  font-size: 0.875rem;
+}
+
+.api-operation > p strong {
+  font-family: var(--font-mono);
+  color: color-mix(in srgb, var(--color-action) 90%, var(--color-ink));
+}
+
+.api-operation:is([data-method='POST'], [data-method='PATCH'], [data-method='PUT']) > p strong {
+  color: var(--color-warn-text);
+}
+
+.api-operation[data-method='DELETE'] > p strong {
+  color: var(--color-bad-text);
+}
+
+.api-operation > p code,
+.api-details li > code:first-child {
+  padding: 0;
+  background: transparent;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.api-intro > p,
+.api-samples .shiki {
+  margin: 0;
+}
+
+.api-samples {
+  grid-row: 2 / 4;
+  grid-column: 2;
+}
+
+.api-samples .shiki :is(pre, pre code, .line) {
+  width: auto;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.api-details > p {
+  margin: 22px 0 8px;
+}
+
+.api-details ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.api-details ul li {
+  margin: 0;
+  border-top: 1px solid var(--color-fd-border);
+  padding: 10px 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.api-details li > code:first-child {
+  font-weight: 600;
+}
+
+.api-details li em {
+  color: var(--color-copy);
+  font-size: 0.8125rem;
+  font-style: normal;
+  margin-left: 6px;
+}
+
+.api-details li em::after {
+  content: '';
+  display: block;
+}
+
+.api-details > ul:last-of-type li {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  align-items: baseline;
+}
+
+.api-details > ul:last-of-type li:first-child code {
+  color: var(--color-action);
+}
+
+.api-details details {
+  border-block: 1px solid var(--color-fd-border);
+}
+
+.api-details summary {
+  padding: 11px 0;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 0.9375rem;
+}
+
+.api-response {
+  margin-top: 20px;
+}
+
+.api-response [role='group'] {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.api-response [role='group'] strong {
+  margin-right: auto;
+}
+
+.api-response button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 10px;
+  font: 500 0.875rem var(--font-mono);
+  cursor: pointer;
+  color: var(--color-copy);
+}
+
+.api-response button:hover {
+  background: var(--color-fd-muted);
+}
+
+.api-response button[aria-pressed='true'] {
+  color: var(--color-paper);
+  background: var(--color-ink);
+}
+
+.api-response .api-expand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.api-expand[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+/* Start after previewLines in api-reference.tsx so every folded response has a way to expand. */
+.api-response[data-folded='true'] .line:nth-child(n+19) {
+  display: none;
+}
+
+.api-response[data-folded='true'] pre::after {
+  content: '  …';
+  color: var(--color-copy-inverse);
+}
+
+@media (max-width: 1100px) {
+  .api-operation {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .api-samples {
+    grid-area: auto;
+    margin-top: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  #nd-page.api-page {
+    padding-top: 22px;
+  }
+
+  .api-actions {
+    column-gap: 14px;
+    font-size: 0.8125rem;
+  }
+
+  .api-operation > p {
+    padding: 9px 10px;
+    gap: 8px;
+  }
+
+  .api-operation > p code,
+  .api-samples .shiki pre {
+    font-size: 0.8125rem;
+  }
+
+  .api-samples .shiki .line {
+    padding-inline: 12px;
+  }
+
+  .api-response [role='group'] strong {
+    width: 100%;
+  }
+}

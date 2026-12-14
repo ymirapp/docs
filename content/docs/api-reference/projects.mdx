@@ -1,0 +1,36 @@
+---
+title: Projects
+description: Find a project, create its first environments, validate ymir.yml or delete a project.
+full: true
+tocDepth: 2
+---
+
+## List team projects
+
+Match both `name` and `region` when looking up a project. A team can use the same project name in different AWS regions. Use the project’s `id` in subsequent requests.
+
+<Operation id="getTeamProjects" />
+
+## Get a project
+
+Use `repository_uri` to find the project’s Amazon ECR repository. It’s `null` if the repository doesn’t exist yet. To upload a new image, [get an image destination](/api-reference/deployments#get-an-image-destination) for the deployment.
+
+<Operation id="getProject" />
+
+## Create a project
+
+Omit `environments` to create `staging` and `production`, or send `[]` to create just the project. Ymir starts creating AWS resources for each environment right away. You can [add more environments](/api-reference/environments#create-an-environment) later.
+
+<Operation id="createProject" />
+
+## Validate a project configuration
+
+Send your [ymir.yml configuration](/reference/configuration) as JSON to check it without deploying. To check only `staging`, pass `"environments": ["staging"]` alongside `configuration`. Omit the list or send `[]` to check every environment in the file. Check `warnings` even on a `200` response.
+
+<Operation id="validateConfiguration" />
+
+## Delete a project
+
+[Back up every environment](/projects/environments#before-deleting-an-environment) first. Deletion is permanent. By default, Ymir removes the project, its environments and their vanity DNS records but leaves the AWS resources running and billable. Setting `delete_resources` to `true` also deletes the environments’ resources and the image repository, but not team resources such as databases and networks.
+
+<Operation id="deleteProject" />

@@ -7,13 +7,13 @@ const baseUrl = process.argv[2] ?? 'http://127.0.0.1:3000';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ?? 'playwright');
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
 const page = await browser.newPage();
-const viewportSelector = (root) => `${root} > [role='presentation'] > [role='presentation']`;
+const viewportSelector = (root) => `${root} [data-id$='-viewport']`;
 
 async function openGroups(root) {
   const closed = page.locator(`${root} [data-closed] > button`);
   while (await closed.count()) await closed.first().click();
   await page.waitForFunction((selector) => document.querySelector(selector).getAnimations({ subtree: true }).every((animation) => animation.playState !== 'running'), root);
-  assert.equal(await page.locator(`${root} a[data-active]`).count(), 38, 'expanded navigation contains all pages');
+  assert.equal(await page.locator(`${root} a[data-active]`).count(), 58, 'expanded navigation contains all pages');
 }
 
 try {
@@ -53,7 +53,7 @@ try {
 
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     assert.ok(await sidebar.evaluate((element) => element.getBoundingClientRect().bottom <= document.querySelector('footer').getBoundingClientRect().top + 1), `${where}: sticky sidebar stops before the footer`);
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0, `${where}: no horizontal overflow`);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${where}: no horizontal overflow`);
   }
 
   for (const width of [767, 390]) {

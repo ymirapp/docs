@@ -1,0 +1,30 @@
+---
+title: DNS records
+description: List, import, change and delete records in a DNS zone that Ymir manages.
+full: true
+tocDepth: 2
+---
+
+## List DNS records
+
+Use the `id` from [your team’s DNS zones](/api-reference/dns-zones#list-dns-zones). This list shows what Ymir saved, not live Route 53 data. To confirm a change, query one of the zone’s name servers directly.
+
+<Operation id="getDnsRecords" />
+
+## Import DNS records
+
+Import before you switch name servers. Ymir looks up `A`, `CNAME`, `MX` and `TXT` records in public DNS in the background. Send no body for the zone root or supply `subdomains` to look up only those names. [Check the results](/team-resources/dns#importing-dns-records) because a failed lookup can leave records missing.
+
+<Operation id="importDnsRecords" />
+
+## Create or update a DNS record
+
+Ymir matches the full name and type, not the record ID. Use `@` for the zone root and send every value you want to keep in one comma-separated string. Updating a record replaces all its values and clears `alias`. A `200` or `201` confirms the save in Ymir, not the change in Route 53.
+
+<Operation id="changeDnsRecord" />
+
+## Delete a DNS record
+
+Use a record ID from this zone’s list. A record from another zone returns `404`. Deletion requires `dns:delete`, not `dns:update`. The API doesn’t protect `internal` records, so check that a certificate or email identity doesn’t depend on the record before deleting it.
+
+<Operation id="deleteDnsRecord" />

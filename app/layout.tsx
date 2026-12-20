@@ -1,6 +1,7 @@
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import Script from 'next/script';
 import { siteUrl } from '@/lib/shared';
 import './global.css';
 
@@ -33,6 +34,15 @@ export default function Layout({ children }: LayoutProps<'/'>) {
     <html lang="en" className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <body className="flex flex-col min-h-screen antialiased">
         <RootProvider theme={{ forcedTheme: 'light', hotKey: false }} i18n={{ translations }}>{children}</RootProvider>
+        {process.env.NODE_ENV === 'production' && (
+          <Script
+            src="https://cdn.usefathom.com/script.js"
+            data-site="FSUWLZDS"
+            data-included-domains={new URL(siteUrl).hostname}
+            data-spa="history"
+            data-canonical="false"
+          />
+        )}
       </body>
     </html>
   );
